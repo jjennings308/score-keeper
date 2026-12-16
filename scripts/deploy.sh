@@ -172,7 +172,7 @@ main() {
 
     step "Installing Python requirements"
     as_app "$PYTHON" -m pip install --quiet --no-cache-dir -r requirements.txt
-    # Neither is listed in requirements.txt, but production needs both.
+    # Fail before touching the database if either is missing.
     as_app "$PYTHON" -c 'import gunicorn' || die "gunicorn is not installed in .venv"
     as_app "$PYTHON" -c 'import psycopg' 2>/dev/null \
         || as_app "$PYTHON" -c 'import psycopg2' || die "No PostgreSQL driver in .venv"
