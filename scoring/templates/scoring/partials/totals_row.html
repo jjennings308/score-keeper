@@ -1,7 +1,7 @@
 {% load dict_extras %}
 
-<tr id="totals-row" class="bg-gray-50 border-t-2 border-gray-200 font-semibold">
-    <td class="px-4 py-3 text-xs font-bold text-gray-500 uppercase tracking-wider">
+<tr id="totals-row" class="bg-slate-50 border-t-2 border-slate-200 font-semibold">
+    <td class="px-4 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider">
         Total
     </td>
     {% if session.game.requires_dealer %}
@@ -12,7 +12,7 @@
         {% if best_score is not None and totals|get_item:sp.id == best_score %}
             text-green-600
         {% else %}
-            text-gray-800
+            text-slate-800
         {% endif %}">
         {{ totals|get_item:sp.id|default:"0" }}
     </td>

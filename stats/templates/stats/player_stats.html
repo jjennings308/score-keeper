@@ -6,47 +6,47 @@
 
 <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
     <div>
-        <h1 class="text-2xl font-bold text-gray-800">Stats</h1>
-        <p class="text-sm text-gray-400 mt-1">All-time records across all sessions</p>
+        <h1 class="font-display text-2xl font-semibold text-slate-900 sm:text-3xl">Stats</h1>
+        <p class="text-sm text-slate-500 mt-1">All-time records across all sessions</p>
     </div>
     <!-- Switch between pages -->
-    <div class="flex rounded-lg border border-gray-200 overflow-hidden text-sm font-medium">
+    <div class="flex rounded-lg border border-slate-200 overflow-hidden text-sm font-medium">
         <a href="{% url 'stats:games' %}{% if days %}?days={{ days }}{% endif %}"
-           class="px-4 py-2 bg-white text-gray-600 hover:bg-gray-50">Games</a>
+           class="px-4 py-2 bg-white text-slate-600 hover:bg-slate-50">Games</a>
         <span class="px-4 py-2 bg-indigo-600 text-white">Players</span>
     </div>
 </div>
 
 <!-- Filters -->
 <div class="flex flex-wrap gap-2 mb-3">
-    <span class="text-sm text-gray-500 self-center">Period:</span>
+    <span class="text-sm text-slate-500 self-center">Period:</span>
     <a href="?{% if selected_group %}group={{ selected_group.pk }}{% endif %}"
-       class="px-3 py-1 rounded-full text-xs font-medium {% if not days %}bg-indigo-100 text-indigo-700{% else %}bg-gray-100 text-gray-600 hover:bg-gray-200{% endif %}">
+       class="px-3 py-1 rounded-full text-xs font-medium {% if not days %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
         All time
     </a>
     <a href="?days=30{% if selected_group %}&group={{ selected_group.pk }}{% endif %}"
-       class="px-3 py-1 rounded-full text-xs font-medium {% if days == '30' %}bg-indigo-100 text-indigo-700{% else %}bg-gray-100 text-gray-600 hover:bg-gray-200{% endif %}">
+       class="px-3 py-1 rounded-full text-xs font-medium {% if days == '30' %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
         Last 30 days
     </a>
     <a href="?days=90{% if selected_group %}&group={{ selected_group.pk }}{% endif %}"
-       class="px-3 py-1 rounded-full text-xs font-medium {% if days == '90' %}bg-indigo-100 text-indigo-700{% else %}bg-gray-100 text-gray-600 hover:bg-gray-200{% endif %}">
+       class="px-3 py-1 rounded-full text-xs font-medium {% if days == '90' %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
         Last 90 days
     </a>
     <a href="?days=365{% if selected_group %}&group={{ selected_group.pk }}{% endif %}"
-       class="px-3 py-1 rounded-full text-xs font-medium {% if days == '365' %}bg-indigo-100 text-indigo-700{% else %}bg-gray-100 text-gray-600 hover:bg-gray-200{% endif %}">
+       class="px-3 py-1 rounded-full text-xs font-medium {% if days == '365' %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
         Last year
     </a>
 </div>
 {% if groups %}
 <div class="flex flex-wrap gap-2 mb-6">
-    <span class="text-sm text-gray-500 self-center">Group:</span>
+    <span class="text-sm text-slate-500 self-center">Group:</span>
     <a href="?{% if days %}days={{ days }}{% endif %}"
-       class="px-3 py-1 rounded-full text-xs font-medium {% if not selected_group %}bg-indigo-100 text-indigo-700{% else %}bg-gray-100 text-gray-600 hover:bg-gray-200{% endif %}">
+       class="px-3 py-1 rounded-full text-xs font-medium {% if not selected_group %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
         All
     </a>
     {% for group in groups %}
     <a href="?group={{ group.pk }}{% if days %}&days={{ days }}{% endif %}"
-       class="px-3 py-1 rounded-full text-xs font-medium {% if selected_group.pk == group.pk %}bg-indigo-100 text-indigo-700{% else %}bg-gray-100 text-gray-600 hover:bg-gray-200{% endif %}">
+       class="px-3 py-1 rounded-full text-xs font-medium {% if selected_group.pk == group.pk %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
         {{ group.name }}
     </a>
     {% endfor %}
@@ -54,23 +54,23 @@
 {% endif %}
 
 {% if player_stats %}
-<div class="bg-white shadow-sm rounded-xl overflow-hidden border border-gray-200">
-    <table class="min-w-full divide-y divide-gray-200">
-        <thead class="bg-gray-50">
+<div class="bg-white shadow-sm rounded-2xl overflow-x-auto border border-slate-200">
+    <table class="min-w-full divide-y divide-slate-200">
+        <thead class="bg-slate-50">
             <tr>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Player</th>
-                <th class="px-6 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">Sessions</th>
-                <th class="px-6 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">Wins</th>
-                <th class="px-6 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">Win %</th>
-                <th class="px-6 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">Avg Score</th>
-                <th class="px-6 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">Best Score</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Favourite Game</th>
-                <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider"></th>
+                <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Player</th>
+                <th class="px-6 py-3 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">Sessions</th>
+                <th class="px-6 py-3 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">Wins</th>
+                <th class="px-6 py-3 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">Win %</th>
+                <th class="px-6 py-3 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">Avg Score</th>
+                <th class="px-6 py-3 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">Best Score</th>
+                <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Favourite Game</th>
+                <th class="px-6 py-3 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider"></th>
             </tr>
         </thead>
-        <tbody class="bg-white divide-y divide-gray-100">
+        <tbody class="bg-white divide-y divide-slate-100">
             {% for stat in player_stats %}
-            <tr class="hover:bg-gray-50 transition-colors duration-100">
+            <tr class="hover:bg-slate-50 transition-colors duration-100">
                 <td class="px-6 py-4">
                     <div class="flex items-center space-x-3">
                         <div class="h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center text-sm font-bold text-indigo-600">
@@ -78,29 +78,29 @@
                         </div>
                         <div>
                             <a href="{% url 'stats:player_detail' stat.player.pk %}{% if days %}?days={{ days }}{% endif %}"
-                               class="font-medium text-gray-900 hover:text-indigo-600">
+                               class="font-medium text-slate-900 hover:text-indigo-600">
                                 {{ stat.player.display_name }}
                             </a>
                             {% if stat.player.nickname %}
-                            <p class="text-xs text-gray-400">{{ stat.player.name }}</p>
+                            <p class="text-xs text-slate-500">{{ stat.player.name }}</p>
                             {% endif %}
                         </div>
                     </div>
                 </td>
-                <td class="px-6 py-4 text-center text-sm text-gray-700">{{ stat.total_sessions }}</td>
-                <td class="px-6 py-4 text-center text-sm text-gray-700">{{ stat.wins }}</td>
+                <td class="px-6 py-4 text-center text-sm text-slate-700">{{ stat.total_sessions }}</td>
+                <td class="px-6 py-4 text-center text-sm text-slate-700">{{ stat.wins }}</td>
                 <td class="px-6 py-4 text-center">
                     <span class="text-sm font-semibold
-                        {% if stat.win_pct >= 50 %}text-green-600{% else %}text-gray-700{% endif %}">
+                        {% if stat.win_pct >= 50 %}text-green-600{% else %}text-slate-700{% endif %}">
                         {{ stat.win_pct }}%
                     </span>
                 </td>
-                <td class="px-6 py-4 text-center text-sm text-gray-700">{{ stat.avg_total }}</td>
-                <td class="px-6 py-4 text-center text-sm text-gray-700">{{ stat.best_total|default:"—" }}</td>
-                <td class="px-6 py-4 text-sm text-gray-600">{{ stat.favourite_game|default:"—" }}</td>
+                <td class="px-6 py-4 text-center text-sm text-slate-700">{{ stat.avg_total }}</td>
+                <td class="px-6 py-4 text-center text-sm text-slate-700">{{ stat.best_total|default:"—" }}</td>
+                <td class="px-6 py-4 text-sm text-slate-600">{{ stat.favourite_game|default:"—" }}</td>
                 <td class="px-6 py-4 text-right">
                     <a href="{% url 'stats:player_detail' stat.player.pk %}{% if days %}?days={{ days }}{% endif %}"
-                       class="text-sm text-indigo-600 hover:text-indigo-800 font-medium">
+                       class="text-sm text-indigo-700 hover:text-indigo-900 font-medium">
                         Details →
                     </a>
                 </td>
@@ -110,10 +110,10 @@
     </table>
 </div>
 {% else %}
-<div class="text-center py-16 bg-white rounded-xl border border-gray-200">
-    <p class="text-4xl mb-3">📊</p>
-    <h3 class="text-lg font-medium text-gray-700 mb-1">No completed sessions yet</h3>
-    <p class="text-gray-400 text-sm">Complete some sessions to see player stats here.</p>
+<div class="text-center py-16 bg-white rounded-2xl border border-slate-200">
+    <div class="mb-3 text-indigo-600">{% include "partials/icon.html" with name="chart" class="h-10 w-10" %}</div>
+    <h3 class="font-display text-lg font-medium text-slate-700 mb-1">No completed sessions yet</h3>
+    <p class="text-slate-500 text-sm">Complete some sessions to see player stats here.</p>
 </div>
 {% endif %}
 

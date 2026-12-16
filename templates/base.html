@@ -1,58 +1,60 @@
-<!DOCTYPE html>
-<html lang="en" class="h-full bg-gray-50">
+{% load static %}<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#312e81">
     <title>{% block title %}ScoreKeeper{% endblock %}</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap">
+
     <!-- Tailwind CSS -->
-    {% load static %}
     <link rel="stylesheet" href="{% static 'css/output.css' %}">
 
-    <!-- HTMX -->
+    <!-- HTMX (CSRF header is set by hx-headers on <body>) -->
     <script src="https://unpkg.com/htmx.org@1.9.12"></script>
-
-    <!-- HTMX CSRF token support for Django -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            document.body.addEventListener('htmx:configRequest', function (evt) {
-                evt.detail.headers['X-CSRFToken'] = '{{ csrf_token }}';
-            });
-        });
-    </script>
 
     {% block extra_head %}{% endblock %}
 </head>
-<body class="h-full" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+<body class="flex min-h-full flex-col font-sans text-slate-900 antialiased" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
 
-    {% include "partials/navbar.html" %}
+    <a href="#main"
+       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-indigo-800 focus:shadow-lg focus:ring-2 focus:ring-indigo-600">
+        Skip to content
+    </a>
 
-    <!-- Flash Messages -->
+    {% block navbar %}{% include "partials/navbar.html" %}{% endblock %}
+
     {% if messages %}
-    <div id="messages" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 space-y-2">
+    <div id="messages" class="mx-auto mt-4 w-full max-w-7xl space-y-2 px-4 sm:px-6 lg:px-8">
         {% for message in messages %}
-        <div class="flex items-center justify-between px-4 py-3 rounded-lg shadow-sm
-            {% if message.tags == 'error' %}bg-red-50 text-red-800 border border-red-200
-            {% elif message.tags == 'success' %}bg-green-50 text-green-800 border border-green-200
-            {% elif message.tags == 'warning' %}bg-yellow-50 text-yellow-800 border border-yellow-200
-            {% else %}bg-blue-50 text-blue-800 border border-blue-200{% endif %}">
-            <span>{{ message }}</span>
-            <button onclick="this.parentElement.remove()"
-                    class="ml-4 text-current opacity-50 hover:opacity-100 text-lg leading-none">&times;</button>
+        <div role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}"
+             class="flex items-center justify-between gap-4 rounded-xl border py-1 pl-4 pr-1 text-sm font-medium
+            {% if message.level_tag == 'error' %}border-red-200 bg-red-50 text-red-800
+            {% elif message.level_tag == 'success' %}border-emerald-200 bg-emerald-50 text-emerald-800
+            {% elif message.level_tag == 'warning' %}border-amber-200 bg-amber-50 text-amber-900
+            {% else %}border-sky-200 bg-sky-50 text-sky-900{% endif %}">
+            <span class="py-2">{{ message }}</span>
+            <button type="button" onclick="this.parentElement.remove()" aria-label="Dismiss message"
+                    class="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
         </div>
         {% endfor %}
     </div>
     {% endif %}
 
-    <!-- Page Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main id="main" tabindex="-1" class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 focus:outline-none sm:px-6 lg:px-8">
         {% block content %}{% endblock %}
     </main>
 
-    <!-- Footer -->
-    <footer class="border-t border-gray-200 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <p class="text-center text-gray-400 text-sm">ScoreKeeper &mdash; Keep track of what matters</p>
+    <footer class="border-t border-slate-200">
+        <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+            <p class="text-center text-sm text-slate-500">ScoreKeeper &mdash; Keep track of what matters</p>
         </div>
     </footer>
 
