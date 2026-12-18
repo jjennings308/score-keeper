@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T04:06:02+00:00",
+  "title": "Design System: ScoreKeeper",
+  "extensions": {
+    "colorMeta": {
+      "ledger-indigo": {
+        "role": "primary",
+        "displayName": "Ledger Indigo",
+        "canonical": "#4338ca",
+        "tonalRamp": [
+          "#1e1b4b",
+          "#312e81",
+          "#3730a3",
+          "#4338ca",
+          "#4f46e5",
+          "#818cf8",
+          "#c7d2fe",
+          "#eef2ff"
+        ]
+      },
+      "ledger-indigo-ink": {
+        "role": "primary",
+        "displayName": "Ledger Indigo Ink",
+        "canonical": "#3730a3",
+        "tonalRamp": [
+          "#1e1b4b",
+          "#312e81",
+          "#3730a3",
+          "#4338ca",
+          "#4f46e5",
+          "#818cf8",
+          "#c7d2fe",
+          "#eef2ff"
+        ]
+      },
+      "ledger-indigo-deep": {
+        "role": "primary",
+        "displayName": "Ledger Indigo Deep",
+        "canonical": "#312e81",
+        "tonalRamp": [
+          "#1e1b4b",
+          "#312e81",
+          "#3730a3",
+          "#4338ca",
+          "#4f46e5",
+          "#818cf8",
+          "#c7d2fe",
+          "#eef2ff"
+        ]
+      },
+      "ledger-indigo-focus": {
+        "role": "primary",
+        "displayName": "Ledger Indigo Focus",
+        "canonical": "#4f46e5",
+        "tonalRamp": [
+          "#1e1b4b",
+          "#312e81",
+          "#3730a3",
+          "#4338ca",
+          "#4f46e5",
+          "#818cf8",
+          "#c7d2fe",
+          "#eef2ff"
+        ]
+      },
+      "ledger-indigo-mist": {
+        "role": "primary",
+        "displayName": "Ledger Indigo Mist",
+        "canonical": "#eef2ff",
+        "tonalRamp": [
+          "#1e1b4b",
+          "#312e81",
+          "#3730a3",
+          "#4338ca",
+          "#4f46e5",
+          "#818cf8",
+          "#c7d2fe",
+          "#eef2ff"
+        ]
+      },
+      "ledger-indigo-glow": {
+        "role": "primary",
+        "displayName": "Ledger Indigo Glow",
+        "canonical": "#e0e7ff",
+        "tonalRamp": [
+          "#1e1b4b",
+          "#312e81",
+          "#3730a3",
+          "#4338ca",
+          "#4f46e5",
+          "#818cf8",
+          "#c7d2fe",
+          "#eef2ff"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f8fafc",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#e2e8f0",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "canonical": "#f1f5f9",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "field-edge": {
+        "role": "neutral",
+        "displayName": "Field Edge",
+        "canonical": "#94a3b8",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "pencil": {
+        "role": "neutral",
+        "displayName": "Pencil",
+        "canonical": "#64748b",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#475569",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "charcoal": {
+        "role": "neutral",
+        "displayName": "Charcoal",
+        "canonical": "#334155",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0f172a",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "tally-green": {
+        "role": "semantic",
+        "displayName": "Tally Green",
+        "canonical": "#15803d",
+        "tonalRamp": [
+          "#14532d",
+          "#166534",
+          "#15803d",
+          "#16a34a",
+          "#22c55e",
+          "#86efac",
+          "#dcfce7",
+          "#f0fdf4"
+        ]
+      },
+      "green-mist": {
+        "role": "semantic",
+        "displayName": "Green Mist",
+        "canonical": "#dcfce7",
+        "tonalRamp": [
+          "#14532d",
+          "#166534",
+          "#15803d",
+          "#16a34a",
+          "#22c55e",
+          "#86efac",
+          "#dcfce7",
+          "#f0fdf4"
+        ]
+      },
+      "penalty-red": {
+        "role": "semantic",
+        "displayName": "Penalty Red",
+        "canonical": "#dc2626",
+        "tonalRamp": [
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#ef4444",
+          "#fca5a5",
+          "#fee2e2",
+          "#fef2f2"
+        ]
+      },
+      "red-mist": {
+        "role": "semantic",
+        "displayName": "Red Mist",
+        "canonical": "#fef2f2",
+        "tonalRamp": [
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#ef4444",
+          "#fca5a5",
+          "#fee2e2",
+          "#fef2f2"
+        ]
+      },
+      "marker-yellow": {
+        "role": "semantic",
+        "displayName": "Marker Yellow",
+        "canonical": "#fefce8",
+        "tonalRamp": [
+          "#422006",
+          "#713f12",
+          "#854d0e",
+          "#a16207",
+          "#ca8a04",
+          "#facc15",
+          "#fef08a",
+          "#fefce8"
+        ]
+      },
+      "marker-ink": {
+        "role": "semantic",
+        "displayName": "Marker Ink",
+        "canonical": "#a16207",
+        "tonalRamp": [
+          "#422006",
+          "#713f12",
+          "#854d0e",
+          "#a16207",
+          "#ca8a04",
+          "#facc15",
+          "#fef08a",
+          "#fefce8"
+        ]
+      },
+      "dealer-amber": {
+        "role": "semantic",
+        "displayName": "Dealer Amber",
+        "canonical": "#fef3c7",
+        "tonalRamp": [
+          "#451a03",
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#fcd34d",
+          "#fef3c7",
+          "#fffbeb"
+        ]
+      },
+      "dealer-amber-ink": {
+        "role": "semantic",
+        "displayName": "Dealer Amber Ink",
+        "canonical": "#92400e",
+        "tonalRamp": [
+          "#451a03",
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#fcd34d",
+          "#fef3c7",
+          "#fffbeb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles (h1) only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Card and section headings."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "The ScoreKeeper wordmark."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text in lists, tables and cards."
+      },
+      "body-strong": {
+        "displayName": "Body Strong",
+        "purpose": "Buttons, row titles and emphasised values."
+      },
+      "field": {
+        "displayName": "Field",
+        "purpose": "Text typed into inputs; 1rem to avoid mobile zoom."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Table headers, group headings and chips."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-rest",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "Cards and tables."
+      },
+      {
+        "name": "navigation",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "The sticky navbar."
+      },
+      {
+        "name": "menu",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Dropdown menus and the skip link."
+      },
+      {
+        "name": "sign-in-card",
+        "value": "0 20px 25px -5px rgb(226 232 240 / 0.6), 0 8px 10px -6px rgb(226 232 240 / 0.6)",
+        "purpose": "The login card only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Default easing for colour and state transitions."
+      },
+      {
+        "name": "duration-fast",
+        "value": "150ms",
+        "purpose": "Hover and focus colour changes on buttons, links and menu items."
+      },
+      {
+        "name": "duration-state",
+        "value": "200ms",
+        "purpose": "The complete-round check changing from muted to ready."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "container",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action on a page or form.",
+      "html": "<button class=\"ds-btn-primary\">Start Session</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#4338ca;color:#fff;font:600 14px/20px 'Work Sans', ui-sans-serif, system-ui, sans-serif;cursor:pointer;transition:background-color 150ms cubic-bezier(0.4,0,0.2,1)}.ds-btn-primary:hover{background:#3730a3}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #4f46e5;}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting action beside a primary one.",
+      "html": "<button class=\"ds-btn-secondary\">Cancel</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#334155;font:600 14px/20px 'Work Sans', ui-sans-serif, system-ui, sans-serif;cursor:pointer;transition:border-color 150ms}.ds-btn-secondary:hover{border-color:#94a3b8}.ds-btn-secondary:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #4f46e5;}"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Sticky site navigation with brand, links and the New Game action.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\"><svg viewBox=\"0 0 32 32\" width=\"32\" height=\"32\" aria-hidden=\"true\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#fff\"/><path d=\"M9 9v14M14 9v14M19 9v14M24 9v14M6 21l21-10\" stroke=\"#4338ca\" stroke-width=\"2.25\" stroke-linecap=\"round\" fill=\"none\"/></svg>ScoreKeeper</span><span class=\"ds-nav-links\"><a class=\"ds-nav-link ds-nav-current\" href=\"#\">Sessions</a><a class=\"ds-nav-link\" href=\"#\">Stats</a><a class=\"ds-nav-cta\" href=\"#\">New Game</a></span></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 32px;background:#312e81;box-shadow:0 4px 6px -1px rgb(0 0 0 / .1),0 2px 4px -2px rgb(0 0 0 / .1)}.ds-nav-brand{display:flex;align-items:center;gap:10px;color:#fff;font:700 20px/28px Outfit,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.025em}.ds-nav-links{display:flex;align-items:center;gap:4px}.ds-nav-link{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#e0e7ff;font:500 14px/20px 'Work Sans', ui-sans-serif, system-ui, sans-serif;text-decoration:none;transition:background-color 150ms}.ds-nav-link:hover{background:rgb(255 255 255 / .1);color:#fff}.ds-nav-current{background:rgb(255 255 255 / .15);color:#fff}.ds-nav-cta{display:flex;align-items:center;min-height:44px;margin-left:12px;padding:0 16px;border-radius:8px;background:#fff;color:#3730a3;font:600 14px/20px 'Work Sans', ui-sans-serif, system-ui, sans-serif;text-decoration:none}.ds-nav-cta:hover{background:#eef2ff}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled single-line input; 1rem text prevents mobile zoom.",
+      "html": "<label class=\"ds-label\" for=\"ds-name\">Username</label><input class=\"ds-input\" id=\"ds-name\" type=\"text\" value=\"jj\">",
+      "css": ".ds-label{display:block;margin-bottom:6px;color:#334155;font:500 14px/20px 'Work Sans', ui-sans-serif, system-ui, sans-serif}.ds-input{display:block;box-sizing:border-box;width:100%;min-height:48px;padding:0 14px;border:1px solid #94a3b8;border-radius:8px;background:#fff;color:#0f172a;font:400 16px/24px 'Work Sans', ui-sans-serif, system-ui, sans-serif}.ds-input:focus{outline:none;border-color:#4338ca;box-shadow:0 0 0 2px rgb(79 70 229 / .4)}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Container for forms and grouped content.",
+      "html": "<div class=\"ds-card\"><h2 class=\"ds-card-title\">Recent Sessions</h2><p class=\"ds-card-text\">Cards rest on a hairline border with a faint shadow.</p></div>",
+      "css": ".ds-card{padding:24px;border:1px solid #e2e8f0;border-radius:16px;background:#fff;box-shadow:0 1px 2px 0 rgb(0 0 0 / .05)}.ds-card-title{margin:0 0 4px;color:#0f172a;font:600 18px/28px Outfit,ui-sans-serif,system-ui,sans-serif}.ds-card-text{margin:0;color:#64748b;font:400 14px/20px 'Work Sans', ui-sans-serif, system-ui, sans-serif}"
+    },
+    {
+      "name": "Chip and Status",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Player names, rules and session status.",
+      "html": "<span class=\"ds-chip\">Mimi</span> <span class=\"ds-chip ds-chip-active\">In Progress</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;background:#f1f5f9;color:#475569;font:600 12px/16px 'Work Sans', ui-sans-serif, system-ui, sans-serif}.ds-chip-active{background:#dcfce7;color:#15803d}"
+    },
+    {
+      "name": "Score Row",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "One round in the score table: dealer chip, numeric score inputs and the complete-round check.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-round\">2</span><span class=\"ds-dealer\">Wine Mom</span><input class=\"ds-score\" type=\"number\" placeholder=\"—\" aria-label=\"Score for JJ\"><input class=\"ds-score\" type=\"number\" value=\"12\" aria-label=\"Score for Mimi\"><button class=\"ds-check\" aria-label=\"Complete round 2\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l5 5L19 7\"/></svg></button></div>",
+      "css": ".ds-row{display:flex;align-items:center;gap:16px;padding:8px 16px;background:#fff;border-bottom:1px solid #f1f5f9;font:600 14px/20px 'Work Sans', ui-sans-serif, system-ui, sans-serif;color:#334155}.ds-dealer{padding:2px 8px;border-radius:4px;background:#fef3c7;color:#92400e;font:500 12px/16px 'Work Sans', ui-sans-serif, system-ui, sans-serif}.ds-score{box-sizing:border-box;width:80px;min-height:44px;border:1px solid #94a3b8;border-radius:8px;text-align:center;color:#1e293b;font:400 16px/24px 'Work Sans', ui-sans-serif, system-ui, sans-serif}.ds-score:focus{outline:none;border-color:#4338ca;box-shadow:0 0 0 2px rgb(79 70 229 / .4)}.ds-check{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#15803d;cursor:pointer}.ds-check:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #4f46e5;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Game Night Ledger",
+    "overview": "ScoreKeeper looks like a well-kept record book that a whole table can read and trust. Surfaces are pale and ruled, numbers are plain and legible, and a single deep indigo gives the product its identity without competing with the scores. The tally-mark logo is the one piece of ornament; everything else earns its place by helping someone enter a round or read a result.\n\nThe voice is calm, crisp and friendly: confident enough to be a source of truth, warm enough to be used by family. Nothing here shouts. Colour is reserved for action (indigo), outcome (green for the best total and active status, red for penalties and errors) and the single highlight tone used for edit mode. Depth is soft: cards rest on hairline borders with a faint shadow, and only things that float (menus, the sign-in card) lift further.\n\nIt rejects the arcade and casino look: no neon, glow, gradients on text, gamified badges, confetti or mascots. It also rejects cold enterprise dashboards; rounded corners and generous spacing keep it approachable.",
+    "keyCharacteristics": [
+      "One brand hue (indigo) over a slate neutral ramp; semantic colours stay out of decoration.",
+      "Two typefaces with clear jobs: Outfit for headings and the wordmark, Work Sans for everything read or typed.",
+      "Soft lift: hairline border plus a faint shadow on cards, stronger shadow only for floating layers.",
+      "Large, forgiving targets (44px minimum height) and visible keyboard focus everywhere.",
+      "Icons are inline SVG line icons, never emoji."
+    ],
+    "rules": [
+      {
+        "name": "The One Hue Rule",
+        "body": "Indigo is the only brand colour. A second accent hue is not added; new emphasis uses a slate tone or an existing semantic colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Meaning Rule",
+        "body": "Green, red and yellow always mean outcome, problem and edit-state. They are never used for decoration, and never carry meaning without text or an icon alongside.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sixteen Pixel Rule",
+        "body": "Anything the user types into is at least 1rem. Smaller text is for reading only.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Outfit is for naming things (titles, brand); Work Sans is for everything else. Do not set body text or numbers in Outfit.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Sideways Page Rule",
+        "body": "The page never scrolls horizontally. Wide content scrolls inside its own container.",
+        "section": "layout"
+      },
+      {
+        "name": "The Float Only Floats Rule",
+        "body": "Strong shadows belong to things that overlap other content. A static card never gets more than the Card rest shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use Ledger Indigo (#4338ca) for every primary action and Ledger Indigo Deep (#312e81) for brand surfaces; keep one brand hue.",
+      "**Do** keep every interactive control at least 44px tall and give each a visible keyboard focus ring.",
+      "**Do** set typed input text at 1rem (16px) and label every field with visible text.",
+      "**Do** use inline SVG line icons (1.75 stroke, `currentColor`) with an accessible name when they stand alone.",
+      "**Do** use 16px radius for cards and 8px for controls, with a 1px Rule border before reaching for a shadow.",
+      "**Do** make wide tables scroll inside their own card at narrow widths.",
+      "**Do** announce errors with `role=\"alert\"` and keep what the user typed."
+    ],
+    "donts": [
+      "**Don't** use emoji as icons or status markers; use SVG.",
+      "**Don't** add a second accent hue, gradients on text, glows, neon or casino and arcade effects.",
+      "**Don't** use green, red or yellow as decoration, or let them carry meaning without a text or icon cue.",
+      "**Don't** use text smaller than 0.75rem, or set body copy and numbers in Outfit.",
+      "**Don't** give static cards more than the Card rest shadow; strong shadows are for floating layers.",
+      "**Don't** remove focus outlines without a replacement ring.",
+      "**Don't** let a page scroll sideways at 375px.",
+      "**Don't** prefer green-600 for small text on white; use Tally Green (#15803d) for readable contrast."
+    ]
+  }
+}
