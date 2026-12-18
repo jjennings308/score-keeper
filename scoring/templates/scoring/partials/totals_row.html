@@ -10,7 +10,7 @@
     {% for sp in participants %}
     <td class="px-4 py-3 text-center text-sm font-bold
         {% if best_score is not None and totals|get_item:sp.id == best_score %}
-            text-green-600
+            text-green-700
         {% else %}
             text-slate-800
         {% endif %}">

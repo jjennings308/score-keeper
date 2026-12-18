@@ -123,7 +123,7 @@
                         data-complete-url="{% url 'scoring:complete_round' round.pk %}"
                         title="Complete round" aria-label="Complete round {{ round.round_number }}"
                         class="complete-round-btn inline-flex h-11 w-11 items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 transition-colors duration-200
-                            {% if active_round_complete %}text-green-600 hover:text-green-800 cursor-pointer{% else %}text-slate-200 cursor-not-allowed pointer-events-none{% endif %}"
+                            {% if active_round_complete %}text-green-700 hover:text-green-800 cursor-pointer{% else %}text-slate-200 cursor-not-allowed pointer-events-none{% endif %}"
                         {% if not active_round_complete %}disabled{% endif %}>
                     {% include "partials/icon.html" with name="check" class="h-6 w-6" %}
                 </button>
@@ -204,11 +204,11 @@
         if (allFilled) {
             btn.disabled = false;
             btn.classList.remove('text-slate-200', 'cursor-not-allowed', 'pointer-events-none');
-            btn.classList.add('text-green-600', 'hover:text-green-800', 'cursor-pointer');
+            btn.classList.add('text-green-700', 'hover:text-green-800', 'cursor-pointer');
         } else {
             btn.disabled = true;
             btn.classList.add('text-slate-200', 'cursor-not-allowed', 'pointer-events-none');
-            btn.classList.remove('text-green-600', 'hover:text-green-800', 'cursor-pointer');
+            btn.classList.remove('text-green-700', 'hover:text-green-800', 'cursor-pointer');
         }
     }
 
