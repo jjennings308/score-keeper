@@ -6,7 +6,7 @@
 
     <div class="mb-6 text-center">
         <div class="mb-3 text-indigo-600">{% include "partials/icon.html" with name="tally" class="h-10 w-10" %}</div>
-        <h1 class="font-display text-2xl font-semibold text-slate-900 sm:text-3xl">Claim your profile</h1>
+        <h1 class="page-title">Claim your profile</h1>
         <p class="text-slate-500 text-sm mt-1">
             Link your account to your existing player record and access your full game history.
         </p>
@@ -46,7 +46,7 @@
     <form method="post">
         {% csrf_token %}
         <button type="submit"
-                class="inline-flex min-h-[44px] items-center justify-center w-full bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold px-6 rounded-lg transition-colors duration-150 mb-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2">
+                class="btn btn-primary w-full px-6 mb-3">
             Yes, this is me — link my account
         </button>
     </form>
@@ -61,11 +61,11 @@
         Create an account or sign in to claim this profile. Your game history will carry over automatically.
     </div>
     <a href="{% url 'account_signup' %}?next={{ request.path }}"
-       class="min-h-[44px] items-center justify-center flex w-full bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold px-6 rounded-lg transition-colors duration-150 mb-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2">
+       class="btn btn-primary flex w-full px-6 mb-3">
         Create account
     </a>
     <a href="{% url 'account_login' %}?next={{ request.path }}"
-       class="min-h-[44px] items-center justify-center flex w-full border border-slate-300 hover:border-slate-400 text-slate-600 hover:text-slate-800 text-sm font-semibold px-6 rounded-lg transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2">
+       class="btn btn-secondary flex w-full text-slate-600 hover:text-slate-800 px-6">
         Sign in to existing account
     </a>
     {% endif %}

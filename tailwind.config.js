@@ -1,8 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  // Only our own templates; a bare ./**/ glob would also scan .venv and node_modules.
   content: [
     './templates/**/*.html',
-    './**/templates/**/*.html',
+    './{games,players,scoring,stats}/templates/**/*.html',
   ],
   theme: {
     extend: {

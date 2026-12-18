@@ -9,14 +9,12 @@
             </a>
 
             <div class="hidden items-center gap-1 md:flex">
-                <a href="{% url 'scoring:list' %}" {% if app == 'scoring' %}aria-current="page"{% endif %}
-                   class="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-indigo-100 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white aria-[current=page]:bg-white/15 aria-[current=page]:text-white">Sessions</a>
-                <a href="{% url 'stats:games' %}" {% if app == 'stats' %}aria-current="page"{% endif %}
-                   class="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-indigo-100 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white aria-[current=page]:bg-white/15 aria-[current=page]:text-white">Stats</a>
+                <a href="{% url 'scoring:list' %}" {% if app == 'scoring' %}aria-current="page"{% endif %} class="nav-link text-sm">Sessions</a>
+                <a href="{% url 'stats:games' %}" {% if app == 'stats' %}aria-current="page"{% endif %} class="nav-link text-sm">Stats</a>
 
                 <div class="relative" id="manage-menu-wrap">
                     <button id="manage-btn" type="button" aria-expanded="false" aria-controls="manage-dropdown"
-                            class="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-indigo-100 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white aria-[current=page]:bg-white/15 aria-[current=page]:text-white cursor-pointer gap-1 {% if app == 'players' or app == 'games' %}bg-white/15 text-white{% endif %}">
+                            class="nav-link cursor-pointer gap-1 text-sm {% if app == 'players' or app == 'games' %}bg-white/15 text-white{% endif %}">
                         Manage
                         <svg id="manage-chevron" class="h-4 w-4 transition-transform" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
@@ -24,27 +22,27 @@
                     </button>
 
                     <div id="manage-dropdown" class="absolute right-0 z-50 mt-2 hidden w-52 rounded-xl border border-slate-200 bg-white py-1 shadow-lg">
-                        <p class="px-4 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Players</p>
-                        <a href="{% url 'players:list' %}" class="flex min-h-[44px] items-center px-4 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-600">All Players</a>
-                        <a href="{% url 'players:group_list' %}" class="flex min-h-[44px] items-center px-4 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-600">Groups</a>
+                        <p class="eyebrow px-4 pb-1 pt-2">Players</p>
+                        <a href="{% url 'players:list' %}" class="menu-item">All Players</a>
+                        <a href="{% url 'players:group_list' %}" class="menu-item">Groups</a>
                         <div class="my-1 border-t border-slate-100"></div>
-                        <p class="px-4 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Games</p>
-                        <a href="{% url 'games:list' %}" class="flex min-h-[44px] items-center px-4 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-600">Game Library</a>
+                        <p class="eyebrow px-4 pb-1 pt-2">Games</p>
+                        <a href="{% url 'games:list' %}" class="menu-item">Game Library</a>
                         {% if user.is_superuser %}
                         <div class="my-1 border-t border-slate-100"></div>
-                        <a href="/admin/" class="flex min-h-[44px] items-center px-4 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-600">Django Admin</a>
+                        <a href="/admin/" class="menu-item">Django Admin</a>
                         {% endif %}
                     </div>
                 </div>
 
-                <a href="{% url 'scoring:create' %}" class="ml-3 flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-indigo-800 transition-colors hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-indigo-900"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>New Game</a>
+                {% include "partials/new_game_button.html" with class="ml-3" %}
                 {% if user.is_authenticated %}
                 <form method="post" action="{% url 'account_logout' %}">
                     {% csrf_token %}
-                    <button type="submit" class="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-indigo-100 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white aria-[current=page]:bg-white/15 aria-[current=page]:text-white  cursor-pointer">Sign out</button>
+                    <button type="submit" class="nav-link cursor-pointer text-sm">Sign out</button>
                 </form>
                 {% else %}
-                <a href="{% url 'account_login' %}" class="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-indigo-100 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white aria-[current=page]:bg-white/15 aria-[current=page]:text-white">Sign in</a>
+                <a href="{% url 'account_login' %}" class="nav-link text-sm">Sign in</a>
                 {% endif %}
             </div>
 
@@ -63,27 +61,24 @@
 
     <div id="mobile-menu" class="hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 md:hidden">
         <div class="space-y-1 px-3 py-3">
-            <a href="{% url 'scoring:list' %}" {% if app == 'scoring' %}aria-current="page"{% endif %}
-                   class="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-indigo-100 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white aria-[current=page]:bg-white/15 aria-[current=page]:text-white">Sessions</a>
-            <a href="{% url 'stats:games' %}" {% if app == 'stats' %}aria-current="page"{% endif %}
-                   class="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-indigo-100 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white aria-[current=page]:bg-white/15 aria-[current=page]:text-white">Stats</a>
+            <a href="{% url 'scoring:list' %}" {% if app == 'scoring' %}aria-current="page"{% endif %} class="nav-link text-base">Sessions</a>
+            <a href="{% url 'stats:games' %}" {% if app == 'stats' %}aria-current="page"{% endif %} class="nav-link text-base">Stats</a>
             <p class="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-indigo-300">Manage</p>
-            <a href="{% url 'players:list' %}" class="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-indigo-100 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white aria-[current=page]:bg-white/15 aria-[current=page]:text-white">All Players</a>
-            <a href="{% url 'players:group_list' %}" class="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-indigo-100 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white aria-[current=page]:bg-white/15 aria-[current=page]:text-white">Groups</a>
-            <a href="{% url 'games:list' %}" {% if app == 'games' %}aria-current="page"{% endif %}
-                   class="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-indigo-100 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white aria-[current=page]:bg-white/15 aria-[current=page]:text-white">Game Library</a>
+            <a href="{% url 'players:list' %}" class="nav-link text-base">All Players</a>
+            <a href="{% url 'players:group_list' %}" class="nav-link text-base">Groups</a>
+            <a href="{% url 'games:list' %}" {% if app == 'games' %}aria-current="page"{% endif %} class="nav-link text-base">Game Library</a>
             {% if user.is_superuser %}
-            <a href="/admin/" class="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-indigo-100 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white aria-[current=page]:bg-white/15 aria-[current=page]:text-white">Django Admin</a>
+            <a href="/admin/" class="nav-link text-base">Django Admin</a>
             {% endif %}
             <div class="mt-2 space-y-1 border-t border-white/10 pt-3">
-                <a href="{% url 'scoring:create' %}" class="flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-indigo-800 transition-colors hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-indigo-900"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>New Game</a>
+                {% include "partials/new_game_button.html" %}
                 {% if user.is_authenticated %}
                 <form method="post" action="{% url 'account_logout' %}">
                     {% csrf_token %}
-                    <button type="submit" class="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-indigo-100 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white aria-[current=page]:bg-white/15 aria-[current=page]:text-white w-full cursor-pointer">Sign out</button>
+                    <button type="submit" class="nav-link w-full cursor-pointer text-base">Sign out</button>
                 </form>
                 {% else %}
-                <a href="{% url 'account_login' %}" class="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-indigo-100 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white aria-[current=page]:bg-white/15 aria-[current=page]:text-white">Sign in</a>
+                <a href="{% url 'account_login' %}" class="nav-link text-base">Sign in</a>
                 {% endif %}
             </div>
         </div>
@@ -95,14 +90,17 @@
 (function () {
     const btn = document.getElementById('mobile-menu-btn');
     const menu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+    const manageWrap = document.getElementById('manage-menu-wrap');
     const manageBtn = document.getElementById('manage-btn');
     const dropdown = document.getElementById('manage-dropdown');
     const chevron = document.getElementById('manage-chevron');
 
     function setMenu(open) {
         menu.classList.toggle('hidden', !open);
-        document.getElementById('icon-open').classList.toggle('hidden', open);
-        document.getElementById('icon-close').classList.toggle('hidden', !open);
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
         btn.setAttribute('aria-expanded', String(open));
     }
     function setDropdown(open) {
@@ -114,7 +112,7 @@
     btn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
     manageBtn.addEventListener('click', () => setDropdown(dropdown.classList.contains('hidden')));
     document.addEventListener('click', (e) => {
-        if (!document.getElementById('manage-menu-wrap').contains(e.target)) setDropdown(false);
+        if (!manageWrap.contains(e.target)) setDropdown(false);
     });
     document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;

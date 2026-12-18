@@ -8,7 +8,7 @@
         <a href="{% url 'players:create' %}" class="text-sm text-indigo-700 hover:text-indigo-900">
             ← Back
         </a>
-        <h1 class="font-display text-2xl font-semibold text-slate-900 sm:text-3xl mt-2">Player Found</h1>
+        <h1 class="page-title mt-2">Player Found</h1>
         <p class="text-slate-500 text-sm mt-1">
             Someone with the email <strong>{{ pending.email }}</strong> already exists.
             Is this the same person you're adding?
@@ -46,7 +46,7 @@
     <form method="post">
         {% csrf_token %}
         <button type="submit" name="action" value="use_existing"
-                class="inline-flex min-h-[44px] items-center justify-center w-full bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold px-6 rounded-lg transition-colors duration-150 mb-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2">
+                class="btn btn-primary w-full px-6 mb-3">
             Yes, use this player
         </button>
     </form>
@@ -66,7 +66,7 @@
             This will create a separate record. Their history won't be shared with the player above.
         </p>
         <button type="submit" name="action" value="create_new"
-                class="inline-flex min-h-[44px] items-center justify-center w-full border border-slate-300 hover:border-slate-400 text-slate-600 hover:text-slate-800 text-sm font-semibold px-6 rounded-lg transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2">
+                class="btn btn-secondary w-full text-slate-600 hover:text-slate-800 px-6">
             No, create a new {{ pending.name }}
         </button>
     </form>

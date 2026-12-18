@@ -10,7 +10,7 @@
         </a>
         <div class="flex items-start justify-between mt-2">
             <div>
-                <h1 class="font-display text-2xl font-semibold text-slate-900 sm:text-3xl">{{ player.display_name }}</h1>
+                <h1 class="page-title">{{ player.display_name }}</h1>
                 {% if player.nickname %}
                 <p class="text-sm text-slate-500 mt-0.5">{{ player.name }}</p>
                 {% endif %}
@@ -26,7 +26,7 @@
                 <form method="post" action="{% url 'players:send_invite' pk=player.pk %}">
                     {% csrf_token %}
                     <button type="submit"
-                            class="inline-flex min-h-[44px] items-center justify-center bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold px-3 rounded-lg transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2">
+                            class="btn btn-primary px-3">
                         Send Invite
                     </button>
                 </form>
@@ -38,8 +38,8 @@
     <!-- Profile + Groups row -->
     <div class="grid grid-cols-2 gap-4 mb-4">
 
-        <div class="bg-white shadow-sm rounded-2xl border border-slate-200 p-5">
-            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Profile</p>
+        <div class="card shadow-sm p-5">
+            <p class="eyebrow mb-3">Profile</p>
             <dl class="space-y-2 text-sm">
                 {% if player.email %}
                 <div class="flex justify-between">
@@ -51,15 +51,15 @@
                     <dt class="text-slate-500">Account</dt>
                     <dd>
                         {% if player.user %}
-                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-700">
+                        <span class="pill bg-green-100 text-green-700">
                             Registered
                         </span>
                         {% elif player.email %}
-                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-yellow-100 text-yellow-700">
+                        <span class="pill bg-yellow-100 text-yellow-700">
                             No account yet
                         </span>
                         {% else %}
-                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-500">
+                        <span class="pill bg-slate-100 text-slate-500">
                             Player only
                         </span>
                         {% endif %}
@@ -72,8 +72,8 @@
             </dl>
         </div>
 
-        <div class="bg-white shadow-sm rounded-2xl border border-slate-200 p-5">
-            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Groups</p>
+        <div class="card shadow-sm p-5">
+            <p class="eyebrow mb-3">Groups</p>
             {% if groups %}
             <ul class="space-y-2">
                 {% for membership in groups %}
@@ -94,19 +94,19 @@
     </div>
 
     <!-- Game history -->
-    <div class="bg-white shadow-sm rounded-2xl overflow-x-auto border border-slate-200">
+    <div class="card shadow-sm overflow-x-auto">
         <div class="px-6 py-4 border-b border-slate-100">
-            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Game History</p>
+            <p class="eyebrow">Game History</p>
         </div>
         {% if sessions %}
         <table class="min-w-full divide-y divide-slate-100">
             <thead class="bg-slate-50">
                 <tr>
-                    <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Game</th>
-                    <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Date</th>
-                    <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Score</th>
-                    <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Result</th>
-                    <th class="px-6 py-3 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">Action</th>
+                    <th class="px-6 py-3 text-left eyebrow">Game</th>
+                    <th class="px-6 py-3 text-left eyebrow">Date</th>
+                    <th class="px-6 py-3 text-left eyebrow">Score</th>
+                    <th class="px-6 py-3 text-left eyebrow">Result</th>
+                    <th class="px-6 py-3 text-right eyebrow">Action</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -123,15 +123,15 @@
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap">
                         {% if entry.session.winner == entry.display_name %}
-                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-700">
+                        <span class="pill bg-green-100 text-green-700">
                             {% include "partials/icon.html" with name="trophy" class="h-4 w-4" %} Winner
                         </span>
                         {% elif entry.session.is_complete %}
-                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-500">
+                        <span class="pill bg-slate-100 text-slate-500">
                             Complete
                         </span>
                         {% else %}
-                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-700">
+                        <span class="pill bg-green-100 text-green-700">
                             In Progress
                         </span>
                         {% endif %}

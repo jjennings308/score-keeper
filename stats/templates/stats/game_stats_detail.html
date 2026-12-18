@@ -10,7 +10,7 @@
         ← Back to Game Stats
     </a>
     <div class="flex flex-col sm:flex-row sm:items-center justify-between mt-2 gap-4">
-        <h1 class="font-display text-2xl font-semibold text-slate-900 sm:text-3xl">{{ game.name }}</h1>
+        <h1 class="page-title">{{ game.name }}</h1>
         <a href="{% url 'stats:players' %}{% if days %}?days={{ days }}{% endif %}"
            class="text-sm text-indigo-700 hover:text-indigo-900 font-medium">
             View Player Stats →
@@ -22,19 +22,19 @@
 <div class="flex flex-wrap gap-2 mb-3">
     <span class="text-sm text-slate-500 self-center">Period:</span>
     <a href="?{% if selected_group %}group={{ selected_group.pk }}{% endif %}"
-       class="px-3 py-1 rounded-full text-xs font-medium {% if not days %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
+       class="chip {% if not days %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
         All time
     </a>
     <a href="?days=30{% if selected_group %}&group={{ selected_group.pk }}{% endif %}"
-       class="px-3 py-1 rounded-full text-xs font-medium {% if days == '30' %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
+       class="chip {% if days == '30' %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
         Last 30 days
     </a>
     <a href="?days=90{% if selected_group %}&group={{ selected_group.pk }}{% endif %}"
-       class="px-3 py-1 rounded-full text-xs font-medium {% if days == '90' %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
+       class="chip {% if days == '90' %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
         Last 90 days
     </a>
     <a href="?days=365{% if selected_group %}&group={{ selected_group.pk }}{% endif %}"
-       class="px-3 py-1 rounded-full text-xs font-medium {% if days == '365' %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
+       class="chip {% if days == '365' %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
         Last year
     </a>
 </div>
@@ -42,12 +42,12 @@
 <div class="flex flex-wrap gap-2 mb-6">
     <span class="text-sm text-slate-500 self-center">Group:</span>
     <a href="?{% if days %}days={{ days }}{% endif %}"
-       class="px-3 py-1 rounded-full text-xs font-medium {% if not selected_group %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
+       class="chip {% if not selected_group %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
         All
     </a>
     {% for group in groups %}
     <a href="?group={{ group.pk }}{% if days %}&days={{ days }}{% endif %}"
-       class="px-3 py-1 rounded-full text-xs font-medium {% if selected_group.pk == group.pk %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
+       class="chip {% if selected_group.pk == group.pk %}bg-indigo-100 text-indigo-700{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
         {{ group.name }}
     </a>
     {% endfor %}
@@ -56,19 +56,19 @@
 
 <!-- Summary Cards -->
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-    <div class="bg-white rounded-2xl border border-slate-200 p-4 text-center">
+    <div class="card p-4 text-center">
         <p class="text-2xl font-bold text-indigo-600">{{ total_sessions }}</p>
         <p class="text-xs text-slate-500 mt-1">Sessions Played</p>
     </div>
-    <div class="bg-white rounded-2xl border border-slate-200 p-4 text-center">
+    <div class="card p-4 text-center">
         <p class="text-2xl font-bold text-slate-800">{{ score_agg.avg|floatformat:1|default:"—" }}</p>
         <p class="text-xs text-slate-500 mt-1">Avg Round Score</p>
     </div>
-    <div class="bg-white rounded-2xl border border-slate-200 p-4 text-center">
+    <div class="card p-4 text-center">
         <p class="text-2xl font-bold text-green-700">{{ best_score|default:"—" }}</p>
         <p class="text-xs text-slate-500 mt-1">Best Round Score</p>
     </div>
-    <div class="bg-white rounded-2xl border border-slate-200 p-4 text-center">
+    <div class="card p-4 text-center">
         <p class="text-2xl font-bold text-red-600">{{ worst_score|default:"—" }}</p>
         <p class="text-xs text-slate-500 mt-1">Worst Round Score</p>
     </div>
@@ -76,7 +76,7 @@
 
 <!-- Winners Leaderboard -->
 {% if winners_ranked %}
-<div class="bg-white shadow-sm rounded-2xl border border-slate-200 p-6 mb-6">
+<div class="card shadow-sm p-6 mb-6">
     <h2 class="font-display text-base font-semibold text-slate-700 mb-4">Win Leaderboard</h2>
     <div class="space-y-2">
         {% for name, wins in winners_ranked %}
@@ -104,7 +104,7 @@
 {% endif %}
 
 <!-- Session History -->
-<div class="bg-white shadow-sm rounded-2xl border border-slate-200 p-6">
+<div class="card shadow-sm p-6">
     <h2 class="font-display text-base font-semibold text-slate-700 mb-4">Recent Sessions</h2>
     {% if session_history %}
     <div class="space-y-3">

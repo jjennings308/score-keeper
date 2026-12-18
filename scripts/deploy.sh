@@ -97,14 +97,20 @@ $dirty"
     fi
 }
 
+# build_css FORCE: reinstall node_modules only when package-lock.json changed (or on --force), then build the CSS.
 build_css() {
-    local cache
-    # A throwaway npm cache: the owner may be www-data, which has no writable home.
-    cache=$(as_app mktemp -d)
-    as_app env npm_config_cache="$cache" npm ci --no-audit --no-fund
-    as_app env npm_config_cache="$cache" npx --no-install tailwindcss \
-        -i ./static/css/tailwind.css -o ./static/css/output.css --minify
-    as_app rm -rf "$cache"
+    local force=$1 stamp=node_modules/.lock-sha256 want cache
+    want=$(sha256sum package-lock.json | cut -d' ' -f1)
+    if ! $force && [[ $(as_app cat "$stamp" 2>/dev/null || true) == "$want" ]]; then
+        echo "package-lock.json unchanged, skipping npm ci."
+    else
+        # A throwaway npm cache: the owner may be www-data, which has no writable home.
+        cache=$(as_app mktemp -d)
+        as_app env npm_config_cache="$cache" npm ci --no-audit --no-fund
+        as_app rm -rf "$cache"
+        echo "$want" | as_app tee "$stamp" >/dev/null
+    fi
+    as_app npx --no-install tailwindcss -i ./static/css/tailwind.css -o ./static/css/output.css --minify
 }
 
 backup_db() {
@@ -178,7 +184,7 @@ main() {
         || as_app "$PYTHON" -c 'import psycopg2' || die "No PostgreSQL driver in .venv"
 
     step "Building CSS"
-    build_css
+    build_css "$force"
 
     as_app mkdir -p logs
 

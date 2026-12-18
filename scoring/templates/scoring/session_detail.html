@@ -11,7 +11,7 @@
         <a href="{% url 'scoring:list' %}" class="text-sm text-indigo-700 hover:text-indigo-900">
             ← Sessions
         </a>
-        <h1 class="font-display text-2xl font-semibold text-slate-900 sm:text-3xl mt-1">{{ session.game.name }}</h1>
+        <h1 class="page-title mt-1">{{ session.game.name }}</h1>
         <p class="text-sm text-slate-500">
             Started {{ session.started_at|date:"M j, Y g:i A" }}
             · {{ session.participants.count }} players
@@ -27,7 +27,7 @@
                 {% csrf_token %}
                 <button type="submit"
                         onclick="return confirm('End this session and declare a winner?')"
-                        class="inline-flex min-h-[44px] items-center justify-center bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold px-4 rounded-lg transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2">
+                        class="btn btn-primary px-4">
                     End Session
                 </button>
             </form>
@@ -61,7 +61,7 @@
 </div>
 
 <!-- Score Table -->
-<div class="bg-white shadow-sm rounded-2xl border border-slate-200 overflow-x-auto">
+<div class="card shadow-sm overflow-x-auto">
     <div id="score-table-container">
         {% include "scoring/partials/score_table.html" %}
     </div>

@@ -4,7 +4,7 @@
 {% block content %}
 <div class="max-w-lg mx-auto text-center py-16">
     <div class="mb-3 text-indigo-600">{% include "partials/icon.html" with name="warning" class="h-10 w-10" %}</div>
-    <h1 class="font-display text-2xl font-semibold text-slate-900 sm:text-3xl mb-2">Account already linked</h1>
+    <h1 class="page-title mb-2">Account already linked</h1>
     <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mb-6 text-sm text-yellow-700 text-left">
         Your account (<strong>{{ user.username }}</strong>) is already linked to
         <strong>{{ existing_profile.display_name }}</strong>.
@@ -14,7 +14,7 @@
         If you think this is an error, contact the person who manages this app.
     </p>
     <a href="{% url 'players:detail' pk=existing_profile.pk %}"
-       class="inline-flex min-h-[44px] items-center justify-center border border-slate-300 hover:border-slate-400 text-slate-600 text-sm font-semibold px-5 rounded-lg transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2">
+       class="btn btn-secondary text-slate-600 px-5">
         View my profile
     </a>
 </div>

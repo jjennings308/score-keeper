@@ -4,25 +4,25 @@
 
 {% block content %}
 <div class="flex items-center justify-between mb-6">
-    <h1 class="font-display text-2xl font-semibold text-slate-900 sm:text-3xl">Games</h1>
+    <h1 class="page-title">Games</h1>
     <a href="{% url 'games:create' %}"
-       class="inline-flex min-h-[44px] items-center justify-center bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold px-4 rounded-lg transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2">
+       class="btn btn-primary px-4">
         + Add Game
     </a>
 </div>
 
 {% if games %}
-<div class="bg-white shadow-sm rounded-2xl overflow-x-auto border border-slate-200">
+<div class="card shadow-sm overflow-x-auto">
     <table class="min-w-full divide-y divide-slate-200">
         <thead class="bg-slate-50">
             <tr>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Name</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Mode</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Scoring</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Win Score</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Rounds</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Sessions</th>
-                <th class="px-6 py-3 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">Actions</th>
+                <th class="px-6 py-3 text-left eyebrow">Name</th>
+                <th class="px-6 py-3 text-left eyebrow">Mode</th>
+                <th class="px-6 py-3 text-left eyebrow">Scoring</th>
+                <th class="px-6 py-3 text-left eyebrow">Win Score</th>
+                <th class="px-6 py-3 text-left eyebrow">Rounds</th>
+                <th class="px-6 py-3 text-left eyebrow">Sessions</th>
+                <th class="px-6 py-3 text-right eyebrow">Actions</th>
             </tr>
         </thead>
         <tbody class="bg-white divide-y divide-slate-100">
@@ -38,8 +38,7 @@
                     {% endif %}
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium
-                        {% if game.play_mode == 'team' %}bg-blue-100 text-blue-700
+                    <span class="pill {% if game.play_mode == 'team' %}bg-blue-100 text-blue-700
                         {% else %}bg-green-100 text-green-700{% endif %}">
                         {{ game.get_play_mode_display }}
                     </span>
@@ -68,12 +67,12 @@
     </table>
 </div>
 {% else %}
-<div class="text-center py-16 bg-white rounded-2xl border border-slate-200">
+<div class="text-center py-16 card">
     <div class="mb-3 text-indigo-600">{% include "partials/icon.html" with name="dice" class="h-10 w-10" %}</div>
     <h3 class="font-display text-lg font-medium text-slate-700 mb-1">No games yet</h3>
     <p class="text-slate-500 text-sm mb-6">Add your first game to get started.</p>
     <a href="{% url 'games:create' %}"
-       class="inline-flex min-h-[44px] items-center justify-center bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold px-5 rounded-lg transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2">
+       class="btn btn-primary px-5">
         + Add Game
     </a>
 </div>

@@ -9,7 +9,7 @@
         <a href="{% url 'scoring:create' %}" class="text-sm text-indigo-700 hover:text-indigo-900">
             ← Back to Game Selection
         </a>
-        <h1 class="font-display text-2xl font-semibold text-slate-900 sm:text-3xl mt-2">New Session</h1>
+        <h1 class="page-title mt-2">New Session</h1>
         <p class="text-slate-500 text-sm mt-1">
             Step 2 of 2 — Select
             {% if game.play_mode == 'team' %}teams{% else %}players{% endif %}
@@ -17,7 +17,7 @@
         </p>
     </div>
 
-    <div class="bg-white shadow-sm rounded-2xl border border-slate-200 p-6">
+    <div class="card shadow-sm p-6">
         <form method="post" id="session-form">
             {% csrf_token %}
 
@@ -49,7 +49,7 @@
                         + Add a new team
                     </a>
                     <button type="submit"
-                            class="inline-flex min-h-[44px] items-center justify-center bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold px-6 rounded-lg transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2">
+                            class="btn btn-primary px-6">
                         Start Session →
                     </button>
                 </div>
@@ -59,7 +59,7 @@
                     <div class="mb-3 text-indigo-600">{% include "partials/icon.html" with name="users" class="h-10 w-10" %}</div>
                     <p class="text-slate-500 text-sm mb-4">No teams set up yet.</p>
                     <a href="{% url 'players:team_create' %}"
-                       class="inline-flex min-h-[44px] items-center justify-center bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold px-5 rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2">
+                       class="btn btn-primary px-5">
                         + Create Teams First
                     </a>
                 </div>
@@ -72,10 +72,10 @@
                 <!-- Group picker -->
                 {% if groups %}
                 <div class="mb-5 pb-5 border-b border-slate-100">
-                    <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Load from group</label>
+                    <label class="block eyebrow mb-2">Load from group</label>
                     <div class="flex gap-2">
                         <select id="group-select"
-                                class="min-h-[44px] min-w-0 flex-1 rounded-lg border border-slate-400 px-3 text-base text-slate-700 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/40">
+                                class="input min-w-0 flex-1 text-slate-700">
                             <option value="">Select a group…</option>
                             {% for group in groups %}
                             <option value="{{ group.pk }}">
@@ -84,7 +84,7 @@
                             {% endfor %}
                         </select>
                         <button type="button" onclick="loadGroup()"
-                                class="inline-flex min-h-[44px] items-center justify-center border border-slate-300 hover:border-indigo-400 text-slate-700 text-sm font-semibold px-4 rounded-lg transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2">
+                                class="btn border border-slate-300 hover:border-indigo-400 text-slate-700 px-4">
                             Load
                         </button>
                     </div>
@@ -96,7 +96,7 @@
 
                     <!-- Left: Available players -->
                     <div>
-                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Available</p>
+                        <p class="eyebrow mb-2">Available</p>
                         <div id="available-list"
                              class="min-h-32 space-y-1 p-2 rounded-lg border-2 border-dashed border-slate-200 bg-slate-50"
                              ondragover="event.preventDefault()"
@@ -121,7 +121,7 @@
 
                     <!-- Right: Selected players in order -->
                     <div>
-                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
+                        <p class="eyebrow mb-2">
                             Playing <span id="selected-count" class="text-indigo-600">(0)</span>
                         </p>
                         <div id="selected-list"
@@ -152,7 +152,7 @@
                     </a>
                     <button type="button"
                             onclick="submitForm()"
-                            class="inline-flex min-h-[44px] items-center justify-center bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold px-6 rounded-lg transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2">
+                            class="btn btn-primary px-6">
                         Start Session →
                     </button>
                 </div>
@@ -162,7 +162,7 @@
                     <div class="mb-3 text-indigo-600">{% include "partials/icon.html" with name="user" class="h-10 w-10" %}</div>
                     <p class="text-slate-500 text-sm mb-4">No players in the roster yet.</p>
                     <a href="{% url 'players:create' %}"
-                       class="inline-flex min-h-[44px] items-center justify-center bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold px-5 rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2">
+                       class="btn btn-primary px-5">
                         + Add Players First
                     </a>
                 </div>
