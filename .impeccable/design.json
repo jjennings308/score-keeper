@@ -498,7 +498,7 @@
   ],
   "narrative": {
     "northStar": "The Game Night Ledger",
-    "overview": "ScoreKeeper looks like a well-kept record book that a whole table can read and trust. Surfaces are pale and ruled, numbers are plain and legible, and a single deep indigo gives the product its identity without competing with the scores. The tally-mark logo is the one piece of ornament; everything else earns its place by helping someone enter a round or read a result.\n\nThe voice is calm, crisp and friendly: confident enough to be a source of truth, warm enough to be used by family. Nothing here shouts. Colour is reserved for action (indigo), outcome (green for the best total and active status, red for penalties and errors) and the single highlight tone used for edit mode. Depth is soft: cards rest on hairline borders with a faint shadow, and only things that float (menus, the sign-in card) lift further.\n\nIt rejects the arcade and casino look: no neon, glow, gradients on text, gamified badges, confetti or mascots. It also rejects cold enterprise dashboards; rounded corners and generous spacing keep it approachable.",
+    "overview": "ScoreKeeper looks like a well-kept record book that a whole table can read and trust. Surfaces are pale and ruled, numbers are plain and legible, and a single deep indigo gives the product its identity without competing with the scores. The tally-mark logo is the one piece of ornament; everything else earns its place by helping someone enter a round or read a result.\n\nThe voice is calm, crisp and friendly: confident enough to be a source of truth, warm enough to be used by family. Nothing here shouts. Colour is reserved for action (indigo), outcome (green for the winner, the best total and active status; red for penalties and errors) and the single highlight tone used for edit mode. Depth is soft: cards rest on hairline borders with a faint shadow, and only things that float (menus, the sign-in card) lift further.\n\nIt rejects the arcade and casino look: no neon, glow, gradients on text, gamified badges, confetti or mascots. It also rejects cold enterprise dashboards; rounded corners and generous spacing keep it approachable.",
     "keyCharacteristics": [
       "One brand hue (indigo) over a slate neutral ramp; semantic colours stay out of decoration.",
       "Two typefaces with clear jobs: Outfit for headings and the wordmark, Work Sans for everything read or typed.",
@@ -514,7 +514,7 @@
       },
       {
         "name": "The Meaning Rule",
-        "body": "Green, red and yellow always mean outcome, problem and edit-state. They are never used for decoration, and never carry meaning without text or an icon alongside.",
+        "body": "Green, red and yellow always mean outcome, problem and edit-state; a winner is always green, never yellow. They are never used for decoration, and never carry meaning without text or an icon alongside.",
         "section": "colors"
       },
       {

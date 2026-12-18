@@ -144,7 +144,7 @@ components:
 
 ScoreKeeper looks like a well-kept record book that a whole table can read and trust. Surfaces are pale and ruled, numbers are plain and legible, and a single deep indigo gives the product its identity without competing with the scores. The tally-mark logo is the one piece of ornament; everything else earns its place by helping someone enter a round or read a result.
 
-The voice is calm, crisp and friendly: confident enough to be a source of truth, warm enough to be used by family. Nothing here shouts. Colour is reserved for action (indigo), outcome (green for the best total and active status, red for penalties and errors) and the single highlight tone used for edit mode. Depth is soft: cards rest on hairline borders with a faint shadow, and only things that float (menus, the sign-in card) lift further.
+The voice is calm, crisp and friendly: confident enough to be a source of truth, warm enough to be used by family. Nothing here shouts. Colour is reserved for action (indigo), outcome (green for the winner, the best total and active status; red for penalties and errors) and the single highlight tone used for edit mode. Depth is soft: cards rest on hairline borders with a faint shadow, and only things that float (menus, the sign-in card) lift further.
 
 It rejects the arcade and casino look: no neon, glow, gradients on text, gamified badges, confetti or mascots. It also rejects cold enterprise dashboards; rounded corners and generous spacing keep it approachable.
 
@@ -179,15 +179,15 @@ A cool, paper-and-ink palette: a deep indigo for identity and action, slate for 
 - **Ink** (#0f172a): Headings and primary text.
 
 ### Semantic
-- **Tally Green** (#15803d) on **Green Mist** (#dcfce7): Active or in-progress status and positive results.
+- **Tally Green** (#15803d) on **Green Mist** (#dcfce7): Active or in-progress status, positive results, and the winner banner.
 - **Penalty Red** (#dc2626) on **Red Mist** (#fef2f2): Errors, destructive actions and worst scores.
-- **Marker Yellow** (#fefce8) with **Marker Ink** (#a16207): The edit-mode row and the winner banner.
+- **Marker Yellow** (#fefce8) with **Marker Ink** (#a16207): The edit-mode row.
 - **Dealer Amber** (#fef3c7) with **Dealer Amber Ink** (#92400e): The dealer chip on a round.
 
 ### Named Rules
 **The One Hue Rule.** Indigo is the only brand colour. A second accent hue is not added; new emphasis uses a slate tone or an existing semantic colour.
 
-**The Meaning Rule.** Green, red and yellow always mean outcome, problem and edit-state. They are never used for decoration, and never carry meaning without text or an icon alongside.
+**The Meaning Rule.** Green, red and yellow always mean outcome, problem and edit-state; a winner is always green, never yellow. They are never used for decoration, and never carry meaning without text or an icon alongside.
 
 ## Typography
 
