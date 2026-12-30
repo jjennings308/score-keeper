@@ -81,7 +81,7 @@
         <p class="text-xs text-slate-500 mt-1">Win Rate</p>
     </div>
     <div class="card p-4 text-center">
-        <p class="text-2xl font-bold text-slate-800">{{ total_sessions|add:"-"|add:wins|default:"—" }}</p>
+        <p class="text-2xl font-bold text-slate-800">{{ losses }}</p>
         <p class="text-xs text-slate-500 mt-1">Losses</p>
     </div>
 </div>
@@ -112,7 +112,7 @@
                     {{ g.win_pct }}%
                 </td>
                 <td class="py-3 text-center text-sm text-slate-600">{{ g.avg_score }}</td>
-                <td class="py-3 text-center text-sm text-slate-600">{{ g.best|default:"—" }}</td>
+                <td class="py-3 text-center text-sm text-slate-600">{{ g.best|default_if_none:"—" }}</td>
             </tr>
             {% endfor %}
         </tbody>

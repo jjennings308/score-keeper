@@ -100,7 +100,7 @@ class Session(models.Model):
         
         elif game.scoring_mode == Game.ScoringMode.LOWEST:
             # End when someone reaches or exceeds the winning score (it's a cap)
-            if totals:
+            if any(total >= game.winning_score for total in totals.values()):
                 return min(totals, key=totals.get)
             return None
         

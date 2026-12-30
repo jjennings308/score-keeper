@@ -12,7 +12,7 @@ class Game(models.Model):
     class ScoringMode(models.TextChoices):
         CUMULATIVE = 'cumulative', 'Cumulative (highest wins)'
         TARGET = 'target', 'Target Score (first to reach wins)'
-        LOWEST = 'lowest_wins', 'Lowest Score Wins'
+        LOWEST = 'lowest_wins', 'Cumulative (lowest wins)'
 
     class TeamScoring(models.TextChoices):
         TEAM = 'team', 'One score per team per round'

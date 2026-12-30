@@ -94,13 +94,13 @@
                     {{ stat.avg_duration|format_duration }}
                 </td>
                 <td class="px-6 py-4 text-center text-sm text-slate-700">
-                    {{ stat.avg_score|default:"—" }}
+                    {{ stat.avg_score|default_if_none:"—" }}
                 </td>
                 <td class="px-6 py-4 text-center text-sm text-slate-700">
-                    {{ stat.best_score|default:"—" }}
+                    {{ stat.best_score|default_if_none:"—" }}
                 </td>
                 <td class="px-6 py-4 text-center text-sm text-slate-700">
-                    {{ stat.worst_score|default:"—" }}
+                    {{ stat.worst_score|default_if_none:"—" }}
                 </td>
                 <td class="px-6 py-4 text-right">
                     <a href="{% url 'stats:game_detail' stat.game.pk %}{% if days %}?days={{ days }}{% endif %}"
