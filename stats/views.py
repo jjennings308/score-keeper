@@ -231,29 +231,6 @@ class PlayerStatsView(View):
             )
             win_pct = round((wins / total_sessions) * 100, 1) if total_sessions else 0
 
-            # Average total score per session
-            entry_totals = [
-                (e, e.scores.aggregate(t=Sum('points'))['t'] or 0)
-                for e in entries
-            ]
-            session_totals = [t for _, t in entry_totals]
-            avg_total = round(sum(session_totals) / len(session_totals), 1) if session_totals else 0
-
-            lowest_totals = [t for e, t in entry_totals if e.session.game.scoring_mode == Game.ScoringMode.LOWEST]
-            other_totals = [t for e, t in entry_totals if e.session.game.scoring_mode != Game.ScoringMode.LOWEST]
-            if lowest_totals and not other_totals:
-                best_total = min(lowest_totals)
-                worst_total = max(lowest_totals)
-            elif other_totals and not lowest_totals:
-                best_total = max(other_totals)
-                worst_total = min(other_totals)
-            elif lowest_totals and other_totals:
-                best_total = min(lowest_totals)
-                worst_total = None
-            else:
-                best_total = None
-                worst_total = None
-
             top_games = best_game(entries)
 
             player_stats.append({
@@ -261,9 +238,6 @@ class PlayerStatsView(View):
                 'total_sessions': total_sessions,
                 'wins': wins,
                 'win_pct': win_pct,
-                'avg_total': avg_total,
-                'best_total': best_total,
-                'worst_total': worst_total,
                 'best_game': top_games,
             })
 

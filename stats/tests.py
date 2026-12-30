@@ -29,12 +29,6 @@ class ZeroAndLossesTests(TestCase):
         response = self.client.get(reverse('stats:game_detail', args=[self.game.pk]))
         self.assertRegex(response.content.decode(), r'text-green-700">0</p>')
 
-    def test_player_list_shows_best_total_of_zero(self):
-        response = self.client.get(reverse('stats:players'))
-        row = next(r for r in response.context['player_stats'] if r['player'] == self.winner.player)
-        self.assertEqual(row['best_total'], 0)
-        self.cell(response, 0)
-
     def test_player_detail_shows_best_of_zero_and_counts_losses(self):
         for entry, losses in ((self.winner, 0), (self.loser, 1)):
             html = self.client.get(
