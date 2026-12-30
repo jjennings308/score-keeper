@@ -13,7 +13,6 @@ def player_won(session, session_player):
         return False
     player = session_player.player
     if player:
-        print(f"Comparing winner='{session.winner}' vs nickname='{player.nickname}' vs name='{player.name}'")
         return (
             session.winner == player.nickname or
             session.winner == player.name
