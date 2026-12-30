@@ -76,8 +76,8 @@ class GameTotalRecordsTests(TestCase):
         self.assertContains(response, self.entries[3].display_name)
 
 
-class FavouriteGameTests(TestCase):
-    """The favourite game is the one the player wins most often, by percentage."""
+class BestGameTests(TestCase):
+    """The best game is the one the player wins most often, by percentage."""
 
     def setUp(self):
         self.player = Player.objects.create(name='Ada')
@@ -89,25 +89,33 @@ class FavouriteGameTests(TestCase):
                 game=game, is_complete=True, winner='Ada' if won else 'Someone else')
             SessionPlayer.objects.create(session=session, player=self.player)
 
-    def favourite(self):
+    def best(self):
         response = self.client.get(reverse('stats:players'))
-        return response.context['player_stats'][0]['favourite_game']
+        return response.context['player_stats'][0]['best_game']
 
     def test_highest_win_percentage_beats_most_played(self):
         self.play('Nertz', True, False, False, False)
         self.play('Sequence', True, False)
-        self.assertEqual(self.favourite(), 'Sequence')
+        self.assertEqual(self.best(), 'Sequence')
 
-    def test_tie_goes_to_the_game_played_more(self):
-        self.play('Nertz', True)
+    def test_tied_percentages_list_every_game(self):
         self.play('Sequence', True, True)
-        self.assertEqual(self.favourite(), 'Sequence')
-
-    def test_then_to_the_game_played_most_recently(self):
         self.play('Nertz', True)
-        self.play('Sequence', True)
-        self.assertEqual(self.favourite(), 'Sequence')
+        self.assertEqual(self.best(), 'Nertz, Sequence')
 
-    def test_no_favourite_without_a_win(self):
+    def test_players_can_share_a_best_game(self):
+        other = Player.objects.create(name='Bea')
+        self.play('Nertz', True)
+        session = Session.objects.create(
+            game=Game.objects.get(name='Nertz'), is_complete=True, winner='Bea')
+        SessionPlayer.objects.create(session=session, player=other)
+        rows = self.client.get(reverse('stats:players')).context['player_stats']
+        self.assertEqual([r['best_game'] for r in rows], ['Nertz', 'Nertz'])
+
+    def test_column_title(self):
+        self.play('Nertz', True)
+        self.assertContains(self.client.get(reverse('stats:players')), '>Best Game</th>')
+
+    def test_no_best_game_without_a_win(self):
         self.play('Nertz', False, False)
-        self.assertIsNone(self.favourite())
+        self.assertIsNone(self.best())

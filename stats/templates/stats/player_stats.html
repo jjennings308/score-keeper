@@ -64,7 +64,7 @@
                 <th class="px-6 py-3 text-center eyebrow">Win %</th>
                 <th class="px-6 py-3 text-center eyebrow">Avg Score</th>
                 <th class="px-6 py-3 text-center eyebrow">Best Score</th>
-                <th class="px-6 py-3 text-left eyebrow">Favourite Game</th>
+                <th class="px-6 py-3 text-left eyebrow">Best Game</th>
                 <th class="px-6 py-3 text-right eyebrow"></th>
             </tr>
         </thead>
@@ -97,7 +97,7 @@
                 </td>
                 <td class="px-6 py-4 text-center text-sm text-slate-700">{{ stat.avg_total }}</td>
                 <td class="px-6 py-4 text-center text-sm text-slate-700">{{ stat.best_total|default_if_none:"—" }}</td>
-                <td class="px-6 py-4 text-sm text-slate-600">{{ stat.favourite_game|default:"—" }}</td>
+                <td class="px-6 py-4 text-sm text-slate-600">{{ stat.best_game|default:"—" }}</td>
                 <td class="px-6 py-4 text-right">
                     <a href="{% url 'stats:player_detail' stat.player.pk %}{% if days %}?days={{ days }}{% endif %}"
                        class="text-sm text-indigo-700 hover:text-indigo-900 font-medium">
