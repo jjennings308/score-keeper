@@ -50,19 +50,36 @@ def score_records(sessions, is_lowest):
     }
 
 
-def best_game(entries):
-    """The game or games the player has the highest win percentage on."""
+def game_records(entries):
+    """Wins and sessions played for each game, keyed by game name."""
     records = {}
     for e in entries:
         record = records.setdefault(e.session.game.name, [0, 0])
         record[0] += player_won(e.session, e)
         record[1] += 1
+    return records
 
+
+def best_game(records):
+    """The game or games the player has the highest win percentage on."""
     rates = {name: wins / played for name, (wins, played) in records.items() if wins}
     if not rates:
         return None
     top = max(rates.values())
     return ', '.join(sorted(name for name, rate in rates.items() if rate == top))
+
+
+def worst_game(records):
+    """Lowest win percentage; ties go to the most sessions."""
+    if not records:
+        return None
+
+    def rank(name):
+        wins, played = records[name]
+        return wins / played, -played
+
+    bottom = min(map(rank, records))
+    return ', '.join(sorted(name for name in records if rank(name) == bottom))
 
 
 def get_date_filter(request):
@@ -231,14 +248,15 @@ class PlayerStatsView(View):
             )
             win_pct = round((wins / total_sessions) * 100, 1) if total_sessions else 0
 
-            top_games = best_game(entries)
+            records = game_records(entries)
 
             player_stats.append({
                 'player': player,
                 'total_sessions': total_sessions,
                 'wins': wins,
                 'win_pct': win_pct,
-                'best_game': top_games,
+                'best_game': best_game(records),
+                'worst_game': worst_game(records),
             })
 
         # Sort by win percentage descending

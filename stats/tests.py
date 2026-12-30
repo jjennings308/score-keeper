@@ -123,3 +123,27 @@ class BestGameTests(TestCase):
         self.assertEqual(
             [row['game'] for row in response.context['game_breakdown']],
             ['Sequence', 'Golf', 'Flip 7', 'Nertz'])
+
+    def worst(self):
+        response = self.client.get(reverse('stats:players'))
+        return response.context['player_stats'][0]['worst_game']
+
+    def test_worst_game_is_the_lowest_win_percentage(self):
+        self.play('Nertz', True, False, False, False)
+        self.play('Sequence', False)
+        self.play('Golf', True)
+        self.assertEqual(self.worst(), 'Sequence')
+
+    def test_worst_game_tie_goes_to_most_sessions(self):
+        self.play('Nertz', False)
+        self.play('Sequence', False, False, False)
+        self.assertEqual(self.worst(), 'Sequence')
+
+    def test_worst_game_lists_games_still_tied(self):
+        self.play('Sequence', False, False)
+        self.play('Nertz', False, False)
+        self.assertEqual(self.worst(), 'Nertz, Sequence')
+
+    def test_worst_game_column_title(self):
+        self.play('Nertz', True)
+        self.assertContains(self.client.get(reverse('stats:players')), '>Worst Game</th>')
