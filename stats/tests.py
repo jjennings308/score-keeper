@@ -119,3 +119,13 @@ class BestGameTests(TestCase):
     def test_no_best_game_without_a_win(self):
         self.play('Nertz', False, False)
         self.assertIsNone(self.best())
+
+    def test_by_game_table_is_sorted_by_win_percentage(self):
+        self.play('Nertz', True, False, False, False)
+        self.play('Sequence', True)
+        self.play('Flip 7', True, False)
+        self.play('Golf', True, True, False, False)
+        response = self.client.get(reverse('stats:player_detail', args=[self.player.pk]))
+        self.assertEqual(
+            [row['game'] for row in response.context['game_breakdown']],
+            ['Sequence', 'Golf', 'Flip 7', 'Nertz'])

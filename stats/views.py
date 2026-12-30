@@ -330,7 +330,7 @@ class PlayerStatsDetailView(View):
                 'avg_score': avg,
                 'best': best,
             })
-        game_breakdown_list.sort(key=lambda x: x['sessions'], reverse=True)
+        game_breakdown_list.sort(key=lambda x: (x['win_pct'], x['sessions']), reverse=True)
 
         # Recent sessions
         recent = []
