@@ -31,6 +31,8 @@ DATABASES = {
 
 # Security Settings
 SECURE_SSL_REDIRECT = False  # Nginx handles SSL termination
+# HTTP is redirected to HTTPS by the proxy in front of Django
+SILENCED_SYSTEM_CHECKS = ['security.W008']
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 SECURE_BROWSER_XSS_FILTER = True
