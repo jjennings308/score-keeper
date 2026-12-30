@@ -3,7 +3,8 @@ from django.urls import reverse
 from django.utils import timezone
 
 from games.models import Game
-from scoring.models import Round, Score
+from players.models import Player
+from scoring.models import Round, Score, Session, SessionPlayer
 from scoring.tests import make_session
 
 
@@ -29,8 +30,10 @@ class ZeroAndLossesTests(TestCase):
         self.assertRegex(response.content.decode(), r'text-green-700">0</p>')
 
     def test_player_list_shows_best_total_of_zero(self):
-        html = self.client.get(reverse('stats:players')).content.decode()
-        self.assertNotIn('—', html.split('<tbody')[1])
+        response = self.client.get(reverse('stats:players'))
+        row = next(r for r in response.context['player_stats'] if r['player'] == self.winner.player)
+        self.assertEqual(row['best_total'], 0)
+        self.cell(response, 0)
 
     def test_player_detail_shows_best_of_zero_and_counts_losses(self):
         for entry, losses in ((self.winner, 0), (self.loser, 1)):
@@ -71,3 +74,40 @@ class GameTotalRecordsTests(TestCase):
         response = self.client.get(reverse('stats:game_detail', args=[self.game.pk]))
         self.assert_records(response.context)
         self.assertContains(response, self.entries[3].display_name)
+
+
+class FavouriteGameTests(TestCase):
+    """The favourite game is the one the player wins most often, by percentage."""
+
+    def setUp(self):
+        self.player = Player.objects.create(name='Ada')
+
+    def play(self, name, *results):
+        game, _ = Game.objects.get_or_create(name=name)
+        for won in results:
+            session = Session.objects.create(
+                game=game, is_complete=True, winner='Ada' if won else 'Someone else')
+            SessionPlayer.objects.create(session=session, player=self.player)
+
+    def favourite(self):
+        response = self.client.get(reverse('stats:players'))
+        return response.context['player_stats'][0]['favourite_game']
+
+    def test_highest_win_percentage_beats_most_played(self):
+        self.play('Nertz', True, False, False, False)
+        self.play('Sequence', True, False)
+        self.assertEqual(self.favourite(), 'Sequence')
+
+    def test_tie_goes_to_the_game_played_more(self):
+        self.play('Nertz', True)
+        self.play('Sequence', True, True)
+        self.assertEqual(self.favourite(), 'Sequence')
+
+    def test_then_to_the_game_played_most_recently(self):
+        self.play('Nertz', True)
+        self.play('Sequence', True)
+        self.assertEqual(self.favourite(), 'Sequence')
+
+    def test_no_favourite_without_a_win(self):
+        self.play('Nertz', False, False)
+        self.assertIsNone(self.favourite())

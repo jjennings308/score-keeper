@@ -50,6 +50,21 @@ def score_records(sessions, is_lowest):
     }
 
 
+def best_game(entries):
+    """Game with the highest win percentage; ties go to most played, then latest."""
+    records = {}
+    for e in entries:
+        record = records.setdefault(e.session.game.name, [0, 0, e.session.started_at])
+        record[0] += player_won(e.session, e)
+        record[1] += 1
+        record[2] = max(record[2], e.session.started_at)
+
+    won = {name: r for name, r in records.items() if r[0]}
+    if not won:
+        return None
+    return max(won, key=lambda name: (won[name][0] / won[name][1], won[name][1], won[name][2]))
+
+
 def get_date_filter(request):
     days = request.GET.get('days')
     if days:
@@ -239,12 +254,7 @@ class PlayerStatsView(View):
                 best_total = None
                 worst_total = None
 
-            # Favourite game
-            game_counts = {}
-            for e in entries:
-                gname = e.session.game.name
-                game_counts[gname] = game_counts.get(gname, 0) + 1
-            favourite_game = max(game_counts, key=game_counts.get) if game_counts else None
+            favourite_game = best_game(entries)
 
             player_stats.append({
                 'player': player,
