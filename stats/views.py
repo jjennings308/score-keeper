@@ -1,6 +1,6 @@
 from django.views.generic import View, ListView
 from django.shortcuts import get_object_or_404, render
-from django.db.models import Sum, Count, Avg, Max, Min, Q
+from django.db.models import Sum, Count, Q
 from django.utils import timezone
 from datetime import timedelta
 
@@ -20,6 +20,35 @@ def player_won(session, session_player):
     if session_player.team:
         return session.winner == session_player.team.name
     return False
+
+def score_records(sessions, is_lowest):
+    """Average, best and worst game totals, and who holds the records."""
+    entries = list(
+        SessionPlayer.objects.filter(session__in=sessions)
+        .annotate(total=Sum('scores__points'))
+        .filter(total__isnull=False)
+        .select_related('player', 'team')
+        .order_by('session__started_at', 'display_order')
+    )
+    if not entries:
+        return dict.fromkeys(('avg_score', 'best_score', 'best_by', 'worst_score', 'worst_by'))
+
+    totals = [e.total for e in entries]
+    best, worst = min(totals), max(totals)
+    if not is_lowest:
+        best, worst = worst, best
+
+    def holders(total):
+        return ', '.join(dict.fromkeys(e.display_name for e in entries if e.total == total))
+
+    return {
+        'avg_score': round(sum(totals) / len(totals), 1),
+        'best_score': best,
+        'best_by': holders(best),
+        'worst_score': worst,
+        'worst_by': holders(worst),
+    }
+
 
 def get_date_filter(request):
     days = request.GET.get('days')
@@ -74,15 +103,6 @@ class GameStatsView(View):
             top_winner = max(win_counts, key=win_counts.get) if win_counts else None
             top_winner_wins = win_counts[top_winner] if top_winner else 0
 
-            # Score stats across all scores in this game's sessions
-            session_ids = sessions.values_list('id', flat=True)
-            scores = Score.objects.filter(round__session_id__in=session_ids)
-            score_agg = scores.aggregate(
-                avg=Avg('points'),
-                high=Max('points'),
-                low=Min('points'),
-            )
-
             duration_seconds = [
                 (s.ended_at - s.started_at).total_seconds()
                 for s in sessions
@@ -99,10 +119,8 @@ class GameStatsView(View):
                 'total_sessions': total_sessions,
                 'top_winner': top_winner,
                 'top_winner_wins': top_winner_wins,
-                'avg_score': round(score_agg['avg'], 1) if score_agg['avg'] is not None else None,
-                'best_score': score_agg['low'] if is_lowest else score_agg['high'],
-                'worst_score': score_agg['high'] if is_lowest else score_agg['low'],
                 'avg_duration': avg_duration,
+                **score_records(sessions, is_lowest),
             })
 
         return render(request, self.template_name, {
@@ -138,15 +156,6 @@ class GameStatsDetailView(View):
                 win_counts[session.winner] = win_counts.get(session.winner, 0) + 1
         winners_ranked = sorted(win_counts.items(), key=lambda x: x[1], reverse=True)
 
-        # Score stats
-        session_ids = sessions.values_list('id', flat=True)
-        scores = Score.objects.filter(round__session_id__in=session_ids)
-        score_agg = scores.aggregate(
-            avg=Avg('points'),
-            high=Max('points'),
-            low=Min('points'),
-        )
-
         # Session history
         session_history = []
         for session in sessions[:20]:
@@ -165,9 +174,7 @@ class GameStatsDetailView(View):
             'game': game,
             'total_sessions': total_sessions,
             'winners_ranked': winners_ranked,
-            'score_agg': score_agg,
-            'best_score': score_agg['low'] if is_lowest else score_agg['high'],
-            'worst_score': score_agg['high'] if is_lowest else score_agg['low'],
+            **score_records(sessions, is_lowest),
             'session_history': session_history,
             'days': days,
             'groups': groups,

@@ -61,16 +61,18 @@
         <p class="text-xs text-slate-500 mt-1">Sessions Played</p>
     </div>
     <div class="card p-4 text-center">
-        <p class="text-2xl font-bold text-slate-800">{{ score_agg.avg|floatformat:1|default:"—" }}</p>
-        <p class="text-xs text-slate-500 mt-1">Avg Round Score</p>
+        <p class="text-2xl font-bold text-slate-800">{{ avg_score|default_if_none:"—" }}</p>
+        <p class="text-xs text-slate-500 mt-1">Avg Game Score</p>
     </div>
     <div class="card p-4 text-center">
         <p class="text-2xl font-bold text-green-700">{{ best_score|default_if_none:"—" }}</p>
-        <p class="text-xs text-slate-500 mt-1">Best Round Score</p>
+        <p class="text-xs text-slate-500 mt-1">Best Game Score</p>
+        {% if best_by %}<p class="text-sm font-medium text-slate-700 mt-1">{{ best_by }}</p>{% endif %}
     </div>
     <div class="card p-4 text-center">
         <p class="text-2xl font-bold text-red-600">{{ worst_score|default_if_none:"—" }}</p>
-        <p class="text-xs text-slate-500 mt-1">Worst Round Score</p>
+        <p class="text-xs text-slate-500 mt-1">Worst Game Score</p>
+        {% if worst_by %}<p class="text-sm font-medium text-slate-700 mt-1">{{ worst_by }}</p>{% endif %}
     </div>
 </div>
 
